@@ -7,6 +7,7 @@
 This contains everything you need to run your app locally.
 
 View your app in AI Studio: https://ai.studio/apps/d9110892-6a3f-4fcc-a01c-bb409ecd20d7
+Deploy link is :- https://ais-pre-jcbzefeyidtmgjsmxk2cce-325423457833.asia-east1.run.app/
 
 ## Run Locally
 
