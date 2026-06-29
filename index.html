@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      // Gracefully handle and suppress benign Vite WebSocket / HMR connection failures
+      (function() {
+        if (typeof window !== 'undefined') {
+          // Intercept unhandled promise rejections
+          window.addEventListener('unhandledrejection', function(event) {
+            var reason = event.reason;
+            var reasonStr = reason ? (reason.message || String(reason)) : '';
+            if (reasonStr.indexOf('WebSocket') !== -1 || reasonStr.indexOf('websocket') !== -1 || reasonStr.indexOf('vite') !== -1) {
+              event.preventDefault();
+              event.stopPropagation();
+              console.log('[Vite Shield] Prevented benign HMR WebSocket rejection.');
+            }
+          }, true);
+
+          // Intercept syntax/runtime errors
+          window.addEventListener('error', function(event) {
+            var message = event.message || '';
+            if (message.indexOf('WebSocket') !== -1 || message.indexOf('websocket') !== -1 || message.indexOf('vite') !== -1) {
+              event.preventDefault();
+              event.stopPropagation();
+              console.log('[Vite Shield] Prevented benign HMR WebSocket error.');
+            }
+          }, true);
+
+          // Suppress Vite connection error console outputs
+          var originalConsoleError = console.error;
+          console.error = function() {
+            var args = Array.prototype.slice.call(arguments);
+            var logStr = args.join(' ');
+            if (logStr.indexOf('WebSocket') !== -1 || logStr.indexOf('websocket') !== -1 || logStr.indexOf('failed to connect') !== -1) {
+              return;
+            }
+            originalConsoleError.apply(console, arguments);
+          };
+
+          var originalConsoleWarn = console.warn;
+          console.warn = function() {
+            var args = Array.prototype.slice.call(arguments);
+            var logStr = args.join(' ');
+            if (logStr.indexOf('WebSocket') !== -1 || logStr.indexOf('websocket') !== -1 || logStr.indexOf('failed to connect') !== -1) {
+              return;
+            }
+            originalConsoleWarn.apply(console, arguments);
+          };
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
